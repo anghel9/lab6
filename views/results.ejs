@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs")%>
+</head>
+<body>
+    
+    <h1 id="resultsH1" class="bg-primary text-white p-4 text-center"><a href="/">Famous Quotes</a></h1>
+    <br>
+    <% for (let row of rows) {  %>
+        "<%= row.quote %>"<br>
+        <a class="authors" href="#" authorId="<%= row.authorId %>">  <%= row.firstName %>  <%= row.lastName %></a>
+        <br><br>
+    <% } %>
+
+    <dialog id="authorModal">
+        <div id="authorInfo">
+            <h2 id="authorName"></h2>
+            <img id="authorImage">
+            <ul>
+                <li id="bio"></li>
+                <li id="prof"></li>
+                <li id="coun"></li>
+                <li id="dob"></li>
+                <li id="dod"></li>
+                <li id="sex"></li>
+            </ul>
+            <button id="closeModal">Close</button>
+        </div>
+    </dialog>
+
+    <script src="/js/results.js"></script>
+
+    <footer>
+        <%- include("partials/foot.ejs")%>
+    </footer>
+</body>
+</html>

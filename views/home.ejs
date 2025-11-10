@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs")%>
+</head>
+<body class="text-center">
+    
+    <h1 class="bg-primary text-white p-4">Famous Quotes</h1>
+    <br>
+    <form id="searchByKeywordForm" action="/searchByKeyword" method="GET">
+      <label>Keyword: <input type="text" name="keyword" id="keyword"></label>
+      <button class="btn btn-outline-success">Search</button>
+      <p id="sbkFormStatus"></p>
+    </form>
+    <br><hr><br>
+
+    <form action="/searchByAuthor">
+       Author: 
+       <select name="authorId">
+        <option></option>
+         <% for (let row of rows) { %>
+         <option value="<%=row.authorId %>"><%=row.firstName %> <%=row.lastName %></option>
+        <% } %>
+       </select>
+       <button class="btn btn-outline-success">Search</button>
+    </form>
+    <br><hr><br>
+
+    <form action="/searchByCategory">
+       Category: 
+       <select name="category">
+        <option></option>
+         <% for (let row of rowz) { %>
+         <option value="<%=row.category%>"><%=row.category%></option>
+        <% } %>
+       </select>
+       <button class="btn btn-outline-success">Search</button>
+    </form>
+    <br><hr><br>
+
+    <form action="/searchByLikes">
+       Likes between:
+       <input type="number" name="minLikes" min="0" placeholder="min" style="width:80px">
+       and
+       <input type="number" name="maxLikes" min="0" placeholder="max" style="width:80px">
+       <button class="btn btn-outline-success">Search</button>
+    </form>
+    <br>
+
+    <script src="/js/home.js"></script>
+
+
+    <footer>
+        <%- include("partials/foot.ejs")%>
+    </footer>
+</body>
+</html>
